@@ -13,8 +13,8 @@ java -cp out PetriTests
 ```
 
 ## 3. Screenshots
-Main Simulation Output
-Unit Tests Output (PetriTests)
+Main Simulation
+Petri Tests
 
 ## 4. Reflection & Design Questions
 Why are there no setters for species, energy, and generation?
@@ -27,12 +27,12 @@ During step 3 of tick(), adding daughter cells via add(daughter) increments coun
 
 One bug I encountered and how I fixed it:
 
-At first, I tried running PetriTests.java directly in the terminal before compiling it, which caused a command recognition error. I fixed this by compiling all source files into the out/ directory using javac -d out src/*.java and running the compiled classes with java -cp out PetriTests (as well as running directly via IntelliJ IDEA).
+At first, I tried running file PetriTests.java directly in the terminal before compiling it, which caused a command recognition error. I fixed this by compiling all source files into the out/ directory using "javac -d out src/*.java" and running the compiled classes with "java -cp out" PetriTests (as well as running directly via IntelliJ IDEA).
 
 ## 5. AI Use & Acknowledgment
 I acknowledge the use of Gemini, Claude as a learning and documentation assistant during this assignment. Specifically, Gemini was used to:
 
-Clarify the assignment specification, edge cases (such as preventing integer overflow in eat(int food)), and UML class diagram conventions.
+Clarify the assignment specification, edge cases (like preventing integer overflow in eat(int food)), and UML diagram conventions.
 
 Assist in structuring and drafting the text for this README.md file.
 
