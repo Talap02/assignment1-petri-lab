@@ -12,11 +12,11 @@ java -cp out Main
 java -cp out PetriTests
 ```
 
-##3. Screenshots
+## 3. Screenshots
 Main Simulation Output
 Unit Tests Output (PetriTests)
 
-##4. Reflection & Design Questions
+## 4. Reflection & Design Questions
 Why are there no setters for species, energy, and generation?
 
 A microbe is species is a permanent biological characteristic (final), so it should never change after creation. Meanwhile, energy and generation represent controlled internal states that must only change through certain actions like eat(), live(), and divide(), preventing external code from arbitrarily altering energy or falsifying a microbe's lineage.
