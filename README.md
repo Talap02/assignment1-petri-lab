@@ -10,3 +10,29 @@ Open a terminal in the root directory of the repository (`assignment1-petri-lab`
 javac -d out src/*.java
 java -cp out Main
 java -cp out PetriTests
+
+
+3. Screenshots
+Main Simulation Output
+Unit Tests Output (PetriTests)
+4. Reflection & Design Questions
+Why are there no setters for species, energy, and generation?
+
+A microbe's species is a permanent biological characteristic (final), so it should never change after creation. Meanwhile, energy and generation represent controlled internal states that must only change through valid life-cycle actions (eat(), live(), and divide()), preventing external code from arbitrarily altering energy or falsifying a microbe's lineage.
+
+Why does tick() save before = count, even though a daughter (energy <= 50) could not divide in its first tick anyway?
+
+During step 3 of tick(), adding daughter cells via add(daughter) increments count. Saving before = count before the loops ensures that the loop boundaries remain fixed to the microbes that existed at the start of the tick, preventing newly created daughter cells from being processed in the same tick in which they were born.
+
+One bug I encountered and how I fixed it:
+
+At first, I tried running PetriTests.java directly in the terminal before compiling it, which caused a command recognition error. I fixed this by compiling all source files into the out/ directory using javac -d out src/*.java and running the compiled classes with java -cp out PetriTests (as well as running directly via IntelliJ IDEA).
+
+5. AI Use & Acknowledgment
+I acknowledge the use of Gemini as a learning and documentation assistant during this assignment. Specifically, Gemini was used to:
+
+Clarify the assignment specification, edge cases (such as preventing integer overflow in eat(int food)), and UML class diagram conventions.
+
+Assist in structuring and drafting the text for this README.md file.
+
+All Java source code (Microbe.java, PetriDish.java, Main.java, and PetriTests.java) and the UML diagram were written, tested, and verified manually with IDE AI code completion turned off.
