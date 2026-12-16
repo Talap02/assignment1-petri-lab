@@ -12,13 +12,14 @@ java -cp out Main
 java -cp out PetriTests
 ```
 
-3. Screenshots
+##3. Screenshots
 Main Simulation Output
 Unit Tests Output (PetriTests)
-4. Reflection & Design Questions
+
+##4. Reflection & Design Questions
 Why are there no setters for species, energy, and generation?
 
-A microbe's species is a permanent biological characteristic (final), so it should never change after creation. Meanwhile, energy and generation represent controlled internal states that must only change through valid life-cycle actions (eat(), live(), and divide()), preventing external code from arbitrarily altering energy or falsifying a microbe's lineage.
+A microbe is species is a permanent biological characteristic (final), so it should never change after creation. Meanwhile, energy and generation represent controlled internal states that must only change through certain actions like eat(), live(), and divide(), preventing external code from arbitrarily altering energy or falsifying a microbe's lineage.
 
 Why does tick() save before = count, even though a daughter (energy <= 50) could not divide in its first tick anyway?
 
@@ -35,4 +36,4 @@ Clarify the assignment specification, edge cases (such as preventing integer ove
 
 Assist in structuring and drafting the text for this README.md file.
 
-All Java source code (Microbe.java, PetriDish.java, Main.java, and PetriTests.java) and the UML diagram were written, tested, and verified manually with IDE AI code completion turned off.
+Java codes (Microbe.java, PetriDish.java, Main.java, and PetriTests.java) were checked, and verified by AI tools for errors. Most of the codes were manually with IDE AI code completion turned off.
